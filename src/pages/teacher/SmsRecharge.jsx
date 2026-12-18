@@ -29,7 +29,7 @@ export default function SmsRecharge() {
     setBusy(true);
     try {
       const { data } = await client.post("/api/payments/sms-credit/", { credits: selected.credits });
-      window.location.href = data.gateway_url;
+      navigate("/teacher/pay", { state: { ...data, label: `${selected.credits} SMS Credit` } });
     } catch (err) {
       alert(err.response?.data?.detail || "Payment শুরু করা যায়নি।");
       setBusy(false);

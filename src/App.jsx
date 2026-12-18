@@ -6,6 +6,7 @@ import { LanguageProvider } from "./context/LanguageContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminRoute from "./components/AdminRoute";
 import AdminDashboard from "./pages/admin/AdminDashboard";
+import PendingPayments from "./pages/admin/PendingPayments";
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
 import CheckEmail from "./pages/auth/CheckEmail";
@@ -21,6 +22,7 @@ import Checkout from "./pages/teacher/Checkout";
 import Profile from "./pages/teacher/Profile";
 import BulkSms from "./pages/teacher/BulkSms";
 import SmsRecharge from "./pages/teacher/SmsRecharge";
+import ManualPayment from "./pages/teacher/ManualPayment";
 
 import StudentDashboard from "./pages/student/Dashboard";
 import MyBatches from "./pages/student/MyBatches";
@@ -56,6 +58,7 @@ export default function App() {
           <Route path="/activate/:uid/:token" element={<Activate />} />
           <Route path="/join" element={<JoinPage />} />
           <Route path="/admin" element={<AdminRoute><AdminDashboard /></AdminRoute>} />
+          <Route path="/admin/payments" element={<AdminRoute><PendingPayments /></AdminRoute>} />
 
           <Route path="/teacher" element={<ProtectedRoute role="TEACHER"><TeacherDashboard /></ProtectedRoute>} />
           <Route path="/teacher/batches" element={<ProtectedRoute role="TEACHER"><Batches /></ProtectedRoute>} />
@@ -72,6 +75,7 @@ export default function App() {
           <Route path="/teacher/profile" element={<ProtectedRoute role="TEACHER"><Profile /></ProtectedRoute>} />
           <Route path="/teacher/sms" element={<ProtectedRoute role="TEACHER"><BulkSms /></ProtectedRoute>} />
           <Route path="/teacher/sms/recharge" element={<ProtectedRoute role="TEACHER"><SmsRecharge /></ProtectedRoute>} />
+          <Route path="/teacher/pay" element={<ProtectedRoute role="TEACHER"><ManualPayment /></ProtectedRoute>} />
 
           <Route path="/student" element={<ProtectedRoute role="STUDENT"><StudentDashboard /></ProtectedRoute>} />
           <Route path="/student/batches" element={<ProtectedRoute role="STUDENT"><MyBatches /></ProtectedRoute>} />

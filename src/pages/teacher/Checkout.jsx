@@ -112,7 +112,7 @@ export default function Checkout() {
       await client.patch("/api/referrals/profile/", form).catch(() => {});
       const { data } = await client.post("/api/payments/subscribe/", { plan_id: planId, referral_code: refState?.valid ? refCode.trim() : "" });
       localStorage.removeItem("referral_code");
-      window.location.href = data.gateway_url;
+      navigate("/teacher/pay", { state: { ...data, label: `${plan.name} — Subscription` } });
     } catch (err) {
       setError(err.response?.data?.detail || "Payment শুরু করা যায়নি।");
       setBusy(false);
@@ -187,7 +187,7 @@ export default function Checkout() {
           </div>
 
           <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-[11px] text-ink-400">
-            <ShieldCheck className="h-3.5 w-3.5" /> bKash · Nagad · Rocket · Card — SSLCommerz-এর নিরাপদ gateway
+            <ShieldCheck className="h-3.5 w-3.5" /> bKash/Nagad-এ সরাসরি পাঠিয়ে Transaction ID জমা দিন
           </p>
         </Card>
       </div>

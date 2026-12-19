@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { Mail, Lock } from "lucide-react";
+import { Mail, Lock, Eye, EyeOff } from "lucide-react";
 import AuthLayout from "../../components/layout/AuthLayout";
 import Button from "../../components/ui/Button";
 import Input from "../../components/ui/Input";
@@ -13,6 +13,7 @@ export default function Login() {
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPw, setShowPw] = useState(false);
 
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
 
@@ -34,8 +35,8 @@ export default function Login() {
 
   return (
     <AuthLayout
-      title="লগইন করুন"
-      subtitle="আপনার Agami অ্যাকাউন্টে ফিরে আসুন"
+      title="স্বাগতম"
+      subtitle="আপনার Agami অ্যাকাউন্টে লগইন করুন"
       footer={
         <>
           অ্যাকাউন্ট নেই?{" "}
@@ -52,6 +53,8 @@ export default function Login() {
             icon={Mail}
             type="email"
             required
+            autoComplete="email"
+            inputMode="email"
             placeholder="you@example.com"
             value={form.email}
             onChange={set("email")}
@@ -62,19 +65,30 @@ export default function Login() {
           <label className="mb-1.5 block text-sm font-medium text-ink-700">Password</label>
           <Input
             icon={Lock}
-            type="password"
+            type={showPw ? "text" : "password"}
             required
+            autoComplete="current-password"
             placeholder="••••••••"
             value={form.password}
             onChange={set("password")}
+            trailing={
+              <button
+                type="button"
+                onClick={() => setShowPw((v) => !v)}
+                aria-label={showPw ? "Password লুকান" : "Password দেখুন"}
+                className="grid h-9 w-9 place-items-center rounded-lg text-ink-400 hover:bg-page hover:text-ink-600"
+              >
+                {showPw ? <EyeOff className="h-4.5 w-4.5" /> : <Eye className="h-4.5 w-4.5" />}
+              </button>
+            }
           />
         </div>
 
         {error && (
-          <p className="rounded-lg bg-err-bg px-3 py-2 text-sm text-err">{error}</p>
+          <p className="rounded-lg bg-err-bg px-3 py-2.5 text-sm text-err">{error}</p>
         )}
 
-        <Button type="submit" loading={loading} className="w-full">
+        <Button type="submit" size="lg" loading={loading} className="w-full">
           লগইন করুন
         </Button>
       </form>

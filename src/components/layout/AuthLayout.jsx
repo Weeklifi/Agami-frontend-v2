@@ -1,23 +1,38 @@
 import { GraduationCap } from "lucide-react";
-import Card from "../ui/Card";
 
 export default function AuthLayout({ title, subtitle, children, footer }) {
   return (
-    <div
-      className="flex min-h-dvh items-center justify-center px-4 py-10
-      bg-[radial-gradient(1000px_500px_at_50%_-10%,#eef2ff_0%,transparent_60%)]"
-    >
-      <div className="w-full max-w-sm">
-        <div className="mb-7 text-center">
-          <div className="grad-brand shadow-brand mx-auto mb-5 grid h-14 w-14 place-items-center rounded-2xl text-white">
-            <GraduationCap className="h-7 w-7" />
+    <div className="relative flex min-h-dvh flex-col bg-page">
+      {/* উপরে মৃদু brand glow */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(130%_120%_at_50%_-25%,#e0e7ff_0%,transparent_70%)]" />
+
+      <div className="relative flex flex-1 flex-col justify-center px-5 py-10">
+        <div className="mx-auto w-full max-w-sm">
+          {/* Brand */}
+          <div className="mb-8 flex flex-col items-center text-center">
+            <div className="grad-brand shadow-brand mb-4 grid h-16 w-16 place-items-center rounded-[20px] text-white">
+              <GraduationCap className="h-8 w-8" />
+            </div>
+            <h1 className="text-[26px] font-extrabold leading-tight tracking-tight text-ink-900">
+              {title}
+            </h1>
+            {subtitle && <p className="mt-2 text-sm text-ink-500">{subtitle}</p>}
           </div>
-          <h1 className="text-xl font-bold text-ink-900">{title}</h1>
-          {subtitle && <p className="mt-1.5 text-sm text-ink-500">{subtitle}</p>}
+
+          {/* Form — mobile-এ পরিষ্কার, desktop-এ elevated card */}
+          <div className="rounded-2xl border border-line-soft bg-surface p-5 shadow-soft sm:p-6">
+            {children}
+          </div>
+
+          {footer && (
+            <div className="mt-6 text-center text-sm text-ink-500">{footer}</div>
+          )}
         </div>
-        <Card className="p-5">{children}</Card>
-        {footer && <div className="mt-5 text-center text-sm text-ink-500">{footer}</div>}
       </div>
+
+      <p className="relative pb-7 text-center text-[11px] text-ink-400">
+        © Agami — কোচিং ব্যবস্থাপনা, সহজ ভাবে
+      </p>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Mail, Lock, User } from "lucide-react";
+import { Mail, Lock, User, Eye, EyeOff } from "lucide-react";
 import client from "../../api/client";
 import AuthLayout from "../../components/layout/AuthLayout";
 import Button from "../../components/ui/Button";
@@ -16,6 +16,7 @@ export default function Register() {
   });
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
+  const [showPw, setShowPw] = useState(false);
 
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
 
@@ -92,12 +93,23 @@ export default function Register() {
           <label className="mb-1.5 block text-sm font-medium text-ink-700">Password</label>
           <Input
             icon={Lock}
-            type="password"
+            type={showPw ? "text" : "password"}
             required
+            autoComplete="new-password"
             placeholder="কমপক্ষে ৮ অক্ষর"
             value={form.password}
             onChange={set("password")}
             error={fieldError("password")}
+            trailing={
+              <button
+                type="button"
+                onClick={() => setShowPw((v) => !v)}
+                aria-label={showPw ? "Password লুকান" : "Password দেখুন"}
+                className="grid h-9 w-9 place-items-center rounded-lg text-ink-400 hover:bg-page hover:text-ink-600"
+              >
+                {showPw ? <EyeOff className="h-4.5 w-4.5" /> : <Eye className="h-4.5 w-4.5" />}
+              </button>
+            }
           />
           {fieldError("password") && (
             <p className="mt-1 text-xs text-err">{fieldError("password")}</p>

@@ -7,6 +7,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import AdminRoute from "./components/AdminRoute";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import PendingPayments from "./pages/admin/PendingPayments";
+import ServerHealth from "./pages/admin/ServerHealth";
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
 import CheckEmail from "./pages/auth/CheckEmail";
@@ -59,6 +60,7 @@ export default function App() {
           <Route path="/join" element={<JoinPage />} />
           <Route path="/admin" element={<AdminRoute><AdminDashboard /></AdminRoute>} />
           <Route path="/admin/payments" element={<AdminRoute><PendingPayments /></AdminRoute>} />
+          <Route path="/admin/health" element={<AdminRoute><ServerHealth /></AdminRoute>} />
 
           <Route path="/teacher" element={<ProtectedRoute role="TEACHER"><TeacherDashboard /></ProtectedRoute>} />
           <Route path="/teacher/batches" element={<ProtectedRoute role="TEACHER"><Batches /></ProtectedRoute>} />

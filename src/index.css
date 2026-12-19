@@ -111,3 +111,43 @@ html, body {
     transform: translateX(0);
   }
 }
+
+/* ─── World-class mobile polish ─────────────────────────── */
+
+/* Interactive element গুলোতে মসৃণ transition (Tailwind-এর নিজস্ব transition
+   util থাকলে সেটাই জেতে — specificity বেশি) */
+button, a, [role="button"], label {
+  transition: transform 0.12s ease, background-color 0.15s ease,
+    color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* শুধু টাচ ডিভাইসে tactile press feedback — layout shift নেই, শুধু transform */
+@media (hover: none) {
+  button:active,
+  a:active,
+  [role="button"]:active,
+  label:active {
+    transform: scale(0.97);
+  }
+}
+
+/* পেজ লোড হলে মৃদু fade + up — অ্যাপের মতো feel দেয় */
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-enter {
+  animation: pageEnter 0.24s ease-out;
+}
+
+/* Bottom tab bar — notch/gesture-bar এর জন্য safe-area padding */
+.bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Accessibility — motion কমানো থাকলে animation বন্ধ */
+@media (prefers-reduced-motion: reduce) {
+  .page-enter { animation: none; }
+  button, a, [role="button"], label { transition: none; }
+  button:active, a:active, [role="button"]:active, label:active { transform: none; }
+}

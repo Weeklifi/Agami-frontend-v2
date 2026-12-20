@@ -76,9 +76,9 @@ export default function Login() {
                 type="button"
                 onClick={() => setShowPw((v) => !v)}
                 aria-label={showPw ? "Password লুকান" : "Password দেখুন"}
-                className="grid h-9 w-9 place-items-center rounded-lg text-ink-400 hover:bg-page hover:text-ink-600"
+                className="grid h-10 w-10 place-items-center rounded-lg text-ink-500 active:bg-page"
               >
-                {showPw ? <EyeOff className="h-4.5 w-4.5" /> : <Eye className="h-4.5 w-4.5" />}
+                {showPw ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
               </button>
             }
           />

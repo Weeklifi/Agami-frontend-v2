@@ -243,6 +243,12 @@ function TeacherFeeView({ batch }) {
     loadRecords();
   };
 
+  const rejectPay = async (recordId) => {
+    if (!confirm("এই Transaction ID ভুল/জাল বলে reject করতে চান? Student আবার জমা দিতে পারবে।")) return;
+    await client.post(`/api/payments/records/${recordId}/reject/`);
+    loadRecords();
+  };
+
   const shiftMonth = (delta) => {
     const d = new Date(month);
     d.setMonth(d.getMonth() + delta);
@@ -290,7 +296,7 @@ function TeacherFeeView({ batch }) {
     "AMOUNT",
     "ACTION",
   ];
-  const widths = [14, 23, 14, 14, 12, 11, 12];
+  const widths = [13, 21, 11, 12, 11, 10, 22];
   const mobilePageSize = 15;
   const mobileTotalPages = Math.max(1, Math.ceil(rows.length / mobilePageSize));
   const mobilePage = Math.min(page, mobileTotalPages);
@@ -379,12 +385,20 @@ function TeacherFeeView({ batch }) {
                     <span className="text-sm font-bold text-ink-800">{fmtAmount(r.amount)}</span>
                   </div>
                   {r.status === "PENDING_VERIFICATION" ? (
-                    <button
-                      onClick={() => confirmPay(r.id)}
-                      className="w-full rounded-lg bg-brand-600 px-3 py-2 text-xs font-semibold text-white"
-                    >
-                      Confirm
-                    </button>
+                    <div className="flex gap-2">
+                      <button
+                        onClick={() => confirmPay(r.id)}
+                        className="flex-1 rounded-lg bg-brand-600 px-3 py-2 text-xs font-semibold text-white"
+                      >
+                        Confirm
+                      </button>
+                      <button
+                        onClick={() => rejectPay(r.id)}
+                        className="flex-1 rounded-lg border border-err/30 px-3 py-2 text-xs font-semibold text-err hover:bg-err-bg"
+                      >
+                        Reject
+                      </button>
+                    </div>
                   ) : r.status !== "PAID" ? (
                     <button
                       onClick={() => markPaid(r)}
@@ -444,14 +458,22 @@ function TeacherFeeView({ batch }) {
                 <td className="truncate px-4 py-3 font-semibold">
                   {fmtAmount(r.amount)}
                 </td>
-                <td className="truncate px-4 py-3 text-center">
+                <td className="px-4 py-3 text-center">
                   {r.status === "PENDING_VERIFICATION" ? (
-                    <button
-                      onClick={() => confirmPay(r.id)}
-                      className="rounded-lg bg-brand-600 px-3 py-1 text-[11px] font-semibold text-white"
-                    >
-                      Confirm
-                    </button>
+                    <div className="flex items-center justify-center gap-1.5">
+                      <button
+                        onClick={() => confirmPay(r.id)}
+                        className="rounded-lg bg-brand-600 px-3 py-1 text-[11px] font-semibold text-white"
+                      >
+                        Confirm
+                      </button>
+                      <button
+                        onClick={() => rejectPay(r.id)}
+                        className="rounded-lg border border-err/30 px-3 py-1 text-[11px] font-semibold text-err hover:bg-err-bg"
+                      >
+                        Reject
+                      </button>
+                    </div>
                   ) : r.status === "PAID" ? (
                     <span className="text-[11px] text-ink-400">—</span>
                   ) : (
@@ -607,7 +629,7 @@ function StudentFeeView({ batch }) {
                   </div>
                 ) : r.status === "PENDING_VERIFICATION" ? (
                   <p className="text-xs text-warn">
-                    {r.submitted_trx_id ? `TrxID: ${r.submitted_trx_id}` : "যাচাই হচ্ছে"}
+                    {r.submitted_trx_id ? `TrxID: ${r.submitted_trx_id} — ` : ""}যাচাই হওয়ার অপেক্ষায়
                   </p>
                 ) : (
                   <p className="text-xs text-ink-400">{r.paid_at ? fmtDate(r.paid_at) : "—"}</p>
@@ -720,9 +742,7 @@ function StudentFeeView({ batch }) {
                     </div>
                   ) : r.status === "PENDING_VERIFICATION" ? (
                     <span className="text-[11px] text-warn">
-                      {r.submitted_trx_id
-                        ? `TrxID: ${r.submitted_trx_id}`
-                        : "যাচাই হচ্ছে"}
+                      {r.submitted_trx_id ? `TrxID: ${r.submitted_trx_id} — ` : ""}যাচাই হওয়ার অপেক্ষায়
                     </span>
                   ) : (
                     <span className="text-[11px] text-ink-400">
